@@ -9,20 +9,29 @@ type RawData = { columns: { name: string }[]; rows: unknown[][] } | null;
 
 export function useQuestionRows(questionId: number) {
   const { data, isLoading, error, refetch } = useMetabaseQuery({ questionId });
-  const raw = data as unknown as RawData;
   const rows = useMemo<Row[]>(() => {
-    if (!raw || !raw.columns || !raw.rows) {
+    const d = data as unknown as Record<string, unknown> | null;
+    if (!d) {
       return [];
     }
-    const cols = raw.columns.map((c) => c.name);
-    return raw.rows.map((r) => {
-      const o: Row = {};
-      cols.forEach((c, i) => {
-        o[c] = r[i];
-      });
-      return o;
+    // Columns + rows can live at the top level or under `data` (cols/rows).
+    const inner = (d.data as Record<string, unknown> | undefined) ?? d;
+    const colsRaw = (inner.columns ?? inner.cols ?? d.columns ?? d.cols ?? []) as Array<
+      { name?: string } | string
+    >;
+    const cols = colsRaw.map((c) => (typeof c === "string" ? c : (c.name ?? "")));
+    const rawRows = (inner.rows ?? d.rows ?? []) as unknown[];
+    return rawRows.map((r) => {
+      if (Array.isArray(r)) {
+        const o: Row = {};
+        cols.forEach((c, i) => {
+          o[c] = (r as unknown[])[i];
+        });
+        return o;
+      }
+      return r as Row; // already keyed by column name
     });
-  }, [raw]);
+  }, [data]);
   return { rows, isLoading, error, refetch };
 }
 
