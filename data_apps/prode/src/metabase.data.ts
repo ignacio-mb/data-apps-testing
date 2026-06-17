@@ -1,10 +1,113 @@
 export default {
   schemaVersion: 2,
-  generatedAt: "2026-06-17T12:57:10.237124962Z",
+  generatedAt: "2026-06-17T13:41:21.323191800Z",
   metabase: {
     instanceUrl: "http://localhost:3000"
   },
   questions: {
+    // Generated key: allMatches
+    allMatches: {
+      kind: "question",
+      id: 103,
+      name: "All Matches",
+      display: "table",
+      columns: [
+        // Display name: match_id
+        // Base type: type/Integer
+        {
+          name: "match_id",
+          jsType: "number"
+        },
+        // Display name: match_number
+        // Base type: type/Integer
+        // Semantic type: type/Quantity
+        {
+          name: "match_number",
+          jsType: "number"
+        },
+        // Display name: stage
+        // Base type: type/Text
+        {
+          name: "stage",
+          jsType: "string"
+        },
+        // Display name: stage_order
+        // Base type: type/Integer
+        {
+          name: "stage_order",
+          jsType: "number"
+        },
+        // Display name: group_letter
+        // Base type: type/Text
+        {
+          name: "group_letter",
+          jsType: "string"
+        },
+        // Display name: kickoff_at
+        // Base type: type/DateTimeWithLocalTZ
+        {
+          name: "kickoff_at",
+          jsType: "Date"
+        },
+        // Display name: home_name
+        // Base type: type/Text
+        {
+          name: "home_name",
+          jsType: "string"
+        },
+        // Display name: home_flag
+        // Base type: type/Text
+        {
+          name: "home_flag",
+          jsType: "string"
+        },
+        // Display name: away_name
+        // Base type: type/Text
+        {
+          name: "away_name",
+          jsType: "string"
+        },
+        // Display name: away_flag
+        // Base type: type/Text
+        {
+          name: "away_flag",
+          jsType: "string"
+        },
+        // Display name: status
+        // Base type: type/Text
+        // Semantic type: type/Category
+        {
+          name: "status",
+          jsType: "string"
+        },
+        // Display name: home_score
+        // Base type: type/Integer
+        // Semantic type: type/Score
+        {
+          name: "home_score",
+          jsType: "number"
+        },
+        // Display name: away_score
+        // Base type: type/Integer
+        // Semantic type: type/Score
+        {
+          name: "away_score",
+          jsType: "number"
+        },
+        // Display name: is_finished
+        // Base type: type/Boolean
+        {
+          name: "is_finished",
+          jsType: "boolean"
+        },
+        // Display name: is_open
+        // Base type: type/Boolean
+        {
+          name: "is_open",
+          jsType: "boolean"
+        }
+      ]
+    },
     // Generated key: allPredictions
     allPredictions: {
       kind: "question",
@@ -242,6 +345,52 @@ export default {
         {
           name: "stage_points",
           jsType: "number"
+        },
+        // Display name: predictions
+        // Base type: type/BigInteger
+        {
+          name: "predictions",
+          jsType: "number"
+        }
+      ]
+    },
+    // Generated key: settings
+    settings: {
+      kind: "question",
+      id: 102,
+      name: "Settings",
+      display: "table",
+      columns: [
+        // Display name: id
+        // Base type: type/Integer
+        // Semantic type: type/PK
+        {
+          name: "id",
+          jsType: "number"
+        },
+        // Display name: exact_points
+        // Base type: type/Integer
+        {
+          name: "exact_points",
+          jsType: "number"
+        },
+        // Display name: outcome_points
+        // Base type: type/Integer
+        {
+          name: "outcome_points",
+          jsType: "number"
+        },
+        // Display name: wrong_points
+        // Base type: type/Integer
+        {
+          name: "wrong_points",
+          jsType: "number"
+        },
+        // Display name: predictions_hidden_until_kickoff
+        // Base type: type/Boolean
+        {
+          name: "predictions_hidden_until_kickoff",
+          jsType: "boolean"
         }
       ]
     },
@@ -316,6 +465,80 @@ export default {
     }
   },
   models: {
+    appSettings: {
+      kind: "model",
+      key: "appSettings",
+      id: 104,
+      name: "App Settings",
+      columns: [
+        // Display name: ID
+        // Base type: type/Integer
+        // Semantic type: type/PK
+        {
+          name: "id",
+          jsType: "number"
+        },
+        // Display name: Exact Points
+        // Base type: type/Integer
+        {
+          name: "exact_points",
+          jsType: "number"
+        },
+        // Display name: Outcome Points
+        // Base type: type/Integer
+        {
+          name: "outcome_points",
+          jsType: "number"
+        },
+        // Display name: Wrong Points
+        // Base type: type/Integer
+        {
+          name: "wrong_points",
+          jsType: "number"
+        },
+        // Display name: Predictions Hidden Until Kickoff
+        // Base type: type/Boolean
+        {
+          name: "predictions_hidden_until_kickoff",
+          jsType: "boolean"
+        },
+        // Display name: Updated At
+        // Base type: type/DateTimeWithLocalTZ
+        // Semantic type: type/UpdatedTimestamp
+        {
+          name: "updated_at",
+          jsType: "Date"
+        }
+      ],
+      display: "table",
+      actions: {
+        updateScoring: {
+          kind: "action",
+          key: "updateScoring",
+          id: 5,
+          name: "Update Scoring",
+          type: "query",
+          parameters: [
+            {
+              slug: "exact_points",
+              displayName: "exact_points",
+              jsType: "number"
+            },
+            {
+              slug: "outcome_points",
+              displayName: "outcome_points",
+              jsType: "number"
+            },
+            {
+              slug: "wrong_points",
+              displayName: "wrong_points",
+              jsType: "number"
+            }
+          ],
+          entityId: "bisHs16_oM-ZFMSDs1njG"
+        }
+      }
+    },
     predictions: {
       kind: "model",
       key: "predictions",

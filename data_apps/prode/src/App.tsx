@@ -1,4 +1,5 @@
 import { DataAppLink, DataAppRouter, useDataAppLocation } from "@metabase/embedding-sdk-react/data-app";
+import Admin from "./pages/Admin";
 import Fixtures from "./pages/Fixtures";
 import Overview from "./pages/Overview";
 import Predict from "./pages/Predict";
@@ -8,6 +9,7 @@ const NAV = [
   { to: "/", label: "Overview" },
   { to: "/fixtures", label: "Matches" },
   { to: "/predict", label: "Predict" },
+  { to: "/admin", label: "Admin" },
 ];
 
 function Header() {
@@ -57,6 +59,9 @@ function CurrentPage() {
   }
   if (pathname.startsWith("/predict")) {
     return <Predict />;
+  }
+  if (pathname.startsWith("/admin")) {
+    return <Admin />;
   }
   return <div style={{ padding: 24, color: C.sub }}>Not found: {pathname}</div>;
 }
