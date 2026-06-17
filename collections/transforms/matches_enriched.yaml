@@ -1,0 +1,48 @@
+created_at: '2026-06-17T12:45:39.113355Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+description: 'Prode semantic layer: matches_enriched (refreshed hourly).'
+entity_id: 3dfj0dLZZ3hAMzKXkQi2G
+name: matches_enriched
+owner_user_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+source:
+  query:
+    database: Prode
+    stages:
+    - native: |-
+        SELECT m.id AS match_id, m.match_number, m.stage::text AS stage,
+          CASE m.stage WHEN 'group' THEN 1 WHEN 'round_of_32' THEN 2 WHEN 'round_of_16' THEN 3
+               WHEN 'quarter_final' THEN 4 WHEN 'semi_final' THEN 5 WHEN 'third_place' THEN 6
+               WHEN 'final' THEN 7 END AS stage_order,
+          m.group_letter, m.kickoff_at, m.venue, m.status::text AS status,
+          COALESCE(ht.name, m.home_label) AS home_name, ht.flag_emoji AS home_flag, m.home_team_id,
+          COALESCE(at.name, m.away_label) AS away_name, at.flag_emoji AS away_flag, m.away_team_id,
+          m.home_score, m.away_score,
+          (m.status = 'finished') AS is_finished,
+          (m.status = 'scheduled' AND m.kickoff_at > now()) AS is_open,
+          CASE WHEN m.status = 'finished' THEN
+            CASE WHEN m.home_score > m.away_score THEN 'HOME'
+                 WHEN m.home_score < m.away_score THEN 'AWAY' ELSE 'DRAW' END
+          END AS result_outcome
+        FROM matches m
+        LEFT JOIN teams ht ON ht.id = m.home_team_id
+        LEFT JOIN teams at ON at.id = m.away_team_id
+      lib/type: mbql.stage/native
+    lib/type: mbql/query
+  type: query
+source_database_id: Prode
+tags:
+- entity_id: DHVaBVP6edquCO8X5rZGw
+  position: 0
+  tag_id: 6HAdTGlTJhBo0ojuid69D
+  serdes/meta:
+  - id: DHVaBVP6edquCO8X5rZGw
+    model: TransformTransformTag
+target:
+  database: Prode
+  name: matches_enriched
+  schema: public
+  type: table
+serdes/meta:
+- id: 3dfj0dLZZ3hAMzKXkQi2G
+  label: matches_enriched
+  model: Transform

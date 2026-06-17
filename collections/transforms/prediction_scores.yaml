@@ -1,0 +1,45 @@
+created_at: '2026-06-17T12:45:42.740431Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+description: 'Prode semantic layer: prediction_scores (refreshed hourly).'
+entity_id: TyWc-1WqwBb4p71RlXcyY
+name: prediction_scores
+owner_user_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+source:
+  query:
+    database: Prode
+    stages:
+    - native: |-
+        WITH s AS (SELECT exact_points, outcome_points, wrong_points FROM settings WHERE id = 1)
+        SELECT p.id AS prediction_id, p.user_id, u.name AS user_name, p.match_id,
+          m.stage::text AS stage, m.home_score, m.away_score, p.home_goals, p.away_goals,
+          (p.home_goals = m.home_score AND p.away_goals = m.away_score) AS is_exact,
+          (sign(p.home_goals - p.away_goals) = sign(m.home_score - m.away_score)) AS is_correct_outcome,
+          CASE
+            WHEN p.home_goals = m.home_score AND p.away_goals = m.away_score THEN s.exact_points
+            WHEN sign(p.home_goals - p.away_goals) = sign(m.home_score - m.away_score) THEN s.outcome_points
+            ELSE s.wrong_points
+          END AS points
+        FROM predictions p
+        JOIN matches m ON m.id = p.match_id AND m.status = 'finished'
+        JOIN users u ON u.id = p.user_id
+        CROSS JOIN s
+      lib/type: mbql.stage/native
+    lib/type: mbql/query
+  type: query
+source_database_id: Prode
+tags:
+- entity_id: 9dy7kKxoXWMe4o9MP29bY
+  position: 0
+  tag_id: 6HAdTGlTJhBo0ojuid69D
+  serdes/meta:
+  - id: 9dy7kKxoXWMe4o9MP29bY
+    model: TransformTransformTag
+target:
+  database: Prode
+  name: prediction_scores
+  schema: public
+  type: table
+serdes/meta:
+- id: TyWc-1WqwBb4p71RlXcyY
+  label: prediction_scores
+  model: Transform
