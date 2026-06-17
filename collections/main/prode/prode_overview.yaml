@@ -1,0 +1,81 @@
+name: Prode Overview
+entity_id: y_bpIB4KaOahaBmMYq_H6
+created_at: '2026-06-17T13:12:40.762764Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+collection_id: 3i539ZhuQ6Q2lXjJtBseV
+parameters: []
+serdes/meta:
+- id: y_bpIB4KaOahaBmMYq_H6
+  label: prode_overview
+  model: Dashboard
+dashcards:
+- entity_id: INCp0NywT-IqV9AV_MlLD
+  card_id: gqzaGRi9x6BlMVcBBQkz0
+  created_at: '2026-06-17T13:12:41.993636Z'
+  row: 0
+  col: 0
+  size_x: 18
+  size_y: 7
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: y_bpIB4KaOahaBmMYq_H6
+    model: Dashboard
+  - id: INCp0NywT-IqV9AV_MlLD
+    model: DashboardCard
+- entity_id: MVebOyoxlrLBZ9gddcVy0
+  card_id: _Xow_3-TSu5MBtYrN3FWB
+  created_at: '2026-06-17T13:12:41.993636Z'
+  row: 7
+  col: 0
+  size_x: 18
+  size_y: 7
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: y_bpIB4KaOahaBmMYq_H6
+    model: Dashboard
+  - id: MVebOyoxlrLBZ9gddcVy0
+    model: DashboardCard
+- entity_id: tmD0_g0i3JOYgSVFCENu8
+  card_id: rRf-mSkPvTWD_nTpdocN3
+  created_at: '2026-06-17T13:12:41.993636Z'
+  row: 14
+  col: 0
+  size_x: 9
+  size_y: 8
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: y_bpIB4KaOahaBmMYq_H6
+    model: Dashboard
+  - id: tmD0_g0i3JOYgSVFCENu8
+    model: DashboardCard
+- entity_id: k06SDG52Ej9xjgfPsdzuU
+  card_id: OVErz5ZxX8w_Byl0zfM8_
+  created_at: '2026-06-17T13:12:41.993636Z'
+  row: 14
+  col: 9
+  size_x: 9
+  size_y: 8
+  inline_parameters: []
+  parameter_mappings: []
+  series: []
+  visualization_settings:
+    column_settings: null
+  serdes/meta:
+  - id: y_bpIB4KaOahaBmMYq_H6
+    model: Dashboard
+  - id: k06SDG52Ej9xjgfPsdzuU
+    model: DashboardCard
+tabs: []
+width: fixed

@@ -1,0 +1,76 @@
+name: Settings
+entity_id: dHOgnDmfnOlY2AAUrQfNr
+created_at: '2026-06-17T13:39:16.451906Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+display: table
+collection_id: 3i539ZhuQ6Q2lXjJtBseV
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Prode
+  stages:
+  - native: |-
+      SELECT id, exact_points, outcome_points, wrong_points, predictions_hidden_until_kickoff
+      FROM settings WHERE id = 1
+    lib/type: mbql.stage/native
+  lib/type: mbql/query
+result_metadata:
+- base_type: type/Integer
+  database_type: int4
+  display_name: id
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - id
+  - base-type: type/Integer
+  name: id
+  semantic_type: type/PK
+- base_type: type/Integer
+  database_type: int4
+  display_name: exact_points
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - exact_points
+  - base-type: type/Integer
+  name: exact_points
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: outcome_points
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - outcome_points
+  - base-type: type/Integer
+  name: outcome_points
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: wrong_points
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - wrong_points
+  - base-type: type/Integer
+  name: wrong_points
+  semantic_type: null
+- base_type: type/Boolean
+  database_type: bool
+  display_name: predictions_hidden_until_kickoff
+  effective_type: type/Boolean
+  field_ref:
+  - field
+  - predictions_hidden_until_kickoff
+  - base-type: type/Boolean
+  name: predictions_hidden_until_kickoff
+  semantic_type: null
+visualization_settings:
+  column_settings: null
+card_schema: 23
+serdes/meta:
+- id: dHOgnDmfnOlY2AAUrQfNr
+  label: settings
+  model: Card
+metabase_version: v1.0.0-custom-data-apps-poc (cfebb9a)
+type: question

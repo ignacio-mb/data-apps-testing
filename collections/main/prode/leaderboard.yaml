@@ -1,0 +1,138 @@
+name: Leaderboard
+entity_id: gqzaGRi9x6BlMVcBBQkz0
+created_at: '2026-06-17T12:49:28.696516Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+display: table
+collection_id: 3i539ZhuQ6Q2lXjJtBseV
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Prode
+  stages:
+  - native: |-
+      WITH s AS (SELECT exact_points, outcome_points, wrong_points FROM settings WHERE id = 1),
+      scored AS (
+        SELECT p.user_id,
+          (p.home_goals = m.home_score AND p.away_goals = m.away_score) AS is_exact,
+          (sign(p.home_goals - p.away_goals) = sign(m.home_score - m.away_score)) AS is_correct,
+          CASE WHEN p.home_goals = m.home_score AND p.away_goals = m.away_score THEN s.exact_points
+               WHEN sign(p.home_goals - p.away_goals) = sign(m.home_score - m.away_score) THEN s.outcome_points
+               ELSE s.wrong_points END AS points
+        FROM predictions p JOIN matches m ON m.id = p.match_id AND m.status = 'finished' CROSS JOIN s
+      ),
+      agg AS (
+        SELECT u.id AS user_id, u.name AS user_name,
+          COALESCE(SUM(sc.points), 0) AS total_points,
+          COUNT(sc.points) AS predictions_scored,
+          COUNT(*) FILTER (WHERE sc.is_exact) AS exact_hits,
+          COUNT(*) FILTER (WHERE sc.is_correct) AS correct_outcomes,
+          (SELECT COUNT(*) FROM predictions pp WHERE pp.user_id = u.id) AS predictions_made
+        FROM users u LEFT JOIN scored sc ON sc.user_id = u.id
+        GROUP BY u.id, u.name
+      )
+      SELECT RANK() OVER (ORDER BY total_points DESC, exact_hits DESC, correct_outcomes DESC) AS rank,
+        user_id, user_name, total_points, exact_hits, correct_outcomes, predictions_scored, predictions_made,
+        ROUND(100.0 * correct_outcomes / NULLIF(predictions_scored, 0), 1) AS outcome_accuracy_pct
+      FROM agg ORDER BY rank
+    lib/type: mbql.stage/native
+  lib/type: mbql/query
+result_metadata:
+- base_type: type/BigInteger
+  database_type: int8
+  display_name: rank
+  effective_type: type/BigInteger
+  field_ref:
+  - field
+  - rank
+  - base-type: type/BigInteger
+  name: rank
+  semantic_type: null
+- base_type: type/Integer
+  database_type: serial
+  display_name: user_id
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - user_id
+  - base-type: type/Integer
+  name: user_id
+  semantic_type: null
+- base_type: type/Text
+  database_type: text
+  display_name: user_name
+  effective_type: type/Text
+  field_ref:
+  - field
+  - user_name
+  - base-type: type/Text
+  name: user_name
+  semantic_type: null
+- base_type: type/BigInteger
+  database_type: int8
+  display_name: total_points
+  effective_type: type/BigInteger
+  field_ref:
+  - field
+  - total_points
+  - base-type: type/BigInteger
+  name: total_points
+  semantic_type: null
+- base_type: type/BigInteger
+  database_type: int8
+  display_name: exact_hits
+  effective_type: type/BigInteger
+  field_ref:
+  - field
+  - exact_hits
+  - base-type: type/BigInteger
+  name: exact_hits
+  semantic_type: null
+- base_type: type/BigInteger
+  database_type: int8
+  display_name: correct_outcomes
+  effective_type: type/BigInteger
+  field_ref:
+  - field
+  - correct_outcomes
+  - base-type: type/BigInteger
+  name: correct_outcomes
+  semantic_type: null
+- base_type: type/BigInteger
+  database_type: int8
+  display_name: predictions_scored
+  effective_type: type/BigInteger
+  field_ref:
+  - field
+  - predictions_scored
+  - base-type: type/BigInteger
+  name: predictions_scored
+  semantic_type: type/Score
+- base_type: type/BigInteger
+  database_type: int8
+  display_name: predictions_made
+  effective_type: type/BigInteger
+  field_ref:
+  - field
+  - predictions_made
+  - base-type: type/BigInteger
+  name: predictions_made
+  semantic_type: null
+- base_type: type/Decimal
+  database_type: numeric
+  display_name: outcome_accuracy_pct
+  effective_type: type/Decimal
+  field_ref:
+  - field
+  - outcome_accuracy_pct
+  - base-type: type/Decimal
+  name: outcome_accuracy_pct
+  semantic_type: null
+visualization_settings:
+  column_settings: null
+card_schema: 23
+serdes/meta:
+- id: gqzaGRi9x6BlMVcBBQkz0
+  label: leaderboard
+  model: Card
+metabase_version: v1.0.0-custom-data-apps-poc (cfebb9a)
+type: question

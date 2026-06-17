@@ -1,0 +1,137 @@
+name: Match Results
+entity_id: OVErz5ZxX8w_Byl0zfM8_
+created_at: '2026-06-17T12:49:31.034785Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+display: table
+collection_id: 3i539ZhuQ6Q2lXjJtBseV
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Prode
+  stages:
+  - native: |-
+      SELECT stage, stage_order, kickoff_at, group_letter,
+             home_name, home_flag, home_score, away_score, away_name, away_flag, result_outcome
+      FROM matches_enriched WHERE is_finished ORDER BY kickoff_at, match_number
+    lib/type: mbql.stage/native
+  lib/type: mbql/query
+result_metadata:
+- base_type: type/Text
+  database_type: text
+  display_name: stage
+  effective_type: type/Text
+  field_ref:
+  - field
+  - stage
+  - base-type: type/Text
+  name: stage
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: stage_order
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - stage_order
+  - base-type: type/Integer
+  name: stage_order
+  semantic_type: null
+- base_type: type/DateTimeWithLocalTZ
+  database_type: timestamptz
+  display_name: kickoff_at
+  effective_type: type/DateTimeWithLocalTZ
+  field_ref:
+  - field
+  - kickoff_at
+  - base-type: type/DateTimeWithLocalTZ
+  name: kickoff_at
+  semantic_type: null
+- base_type: type/Text
+  database_type: text
+  display_name: group_letter
+  effective_type: type/Text
+  field_ref:
+  - field
+  - group_letter
+  - base-type: type/Text
+  name: group_letter
+  semantic_type: null
+- base_type: type/Text
+  database_type: text
+  display_name: home_name
+  effective_type: type/Text
+  field_ref:
+  - field
+  - home_name
+  - base-type: type/Text
+  name: home_name
+  semantic_type: null
+- base_type: type/Text
+  database_type: text
+  display_name: home_flag
+  effective_type: type/Text
+  field_ref:
+  - field
+  - home_flag
+  - base-type: type/Text
+  name: home_flag
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: home_score
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - home_score
+  - base-type: type/Integer
+  name: home_score
+  semantic_type: type/Score
+- base_type: type/Integer
+  database_type: int4
+  display_name: away_score
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - away_score
+  - base-type: type/Integer
+  name: away_score
+  semantic_type: type/Score
+- base_type: type/Text
+  database_type: text
+  display_name: away_name
+  effective_type: type/Text
+  field_ref:
+  - field
+  - away_name
+  - base-type: type/Text
+  name: away_name
+  semantic_type: null
+- base_type: type/Text
+  database_type: text
+  display_name: away_flag
+  effective_type: type/Text
+  field_ref:
+  - field
+  - away_flag
+  - base-type: type/Text
+  name: away_flag
+  semantic_type: null
+- base_type: type/Text
+  database_type: text
+  display_name: result_outcome
+  effective_type: type/Text
+  field_ref:
+  - field
+  - result_outcome
+  - base-type: type/Text
+  name: result_outcome
+  semantic_type: null
+visualization_settings:
+  column_settings: null
+card_schema: 23
+serdes/meta:
+- id: OVErz5ZxX8w_Byl0zfM8_
+  label: match_results
+  model: Card
+metabase_version: v1.0.0-custom-data-apps-poc (cfebb9a)
+type: question

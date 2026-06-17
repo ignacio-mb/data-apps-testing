@@ -1,0 +1,66 @@
+name: Predictions
+entity_id: _Tr9BfGHm4TjkFlnxoAea
+created_at: '2026-06-17T12:51:21.08511Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+display: table
+collection_id: 3i539ZhuQ6Q2lXjJtBseV
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Prode
+  stages:
+  - source-table:
+    - Prode
+    - public
+    - predictions
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+result_metadata:
+- display_name: ID
+  name: id
+  semantic_type: type/PK
+  visibility_type: normal
+- display_name: User ID
+  fk_target_field_id:
+  - Prode
+  - public
+  - users
+  - id
+  name: user_id
+  semantic_type: type/FK
+  visibility_type: normal
+- display_name: Match ID
+  fk_target_field_id:
+  - Prode
+  - public
+  - matches
+  - id
+  name: match_id
+  semantic_type: type/FK
+  visibility_type: normal
+- display_name: Home Goals
+  name: home_goals
+  visibility_type: normal
+- display_name: Away Goals
+  name: away_goals
+  visibility_type: normal
+- display_name: Points
+  name: points
+  visibility_type: normal
+- display_name: Created At
+  name: created_at
+  semantic_type: type/CreationTimestamp
+  visibility_type: normal
+- display_name: Updated At
+  name: updated_at
+  semantic_type: type/UpdatedTimestamp
+  visibility_type: normal
+visualization_settings:
+  column_settings: null
+card_schema: 23
+serdes/meta:
+- id: _Tr9BfGHm4TjkFlnxoAea
+  label: predictions
+  model: Card
+metabase_version: v1.0.0-custom-data-apps-poc (cfebb9a)
+type: model

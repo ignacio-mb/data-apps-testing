@@ -1,0 +1,86 @@
+name: All Predictions
+entity_id: 55Vqp_4nOlApyAmbRhXjd
+created_at: '2026-06-17T12:49:32.867622Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+display: table
+collection_id: 3i539ZhuQ6Q2lXjJtBseV
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Prode
+  stages:
+  - native: |-
+      SELECT p.id AS prediction_id, p.user_id, u.name AS user_name, p.match_id, p.home_goals, p.away_goals
+      FROM predictions p JOIN users u ON u.id = p.user_id ORDER BY p.user_id, p.match_id
+    lib/type: mbql.stage/native
+  lib/type: mbql/query
+result_metadata:
+- base_type: type/Integer
+  database_type: serial
+  display_name: prediction_id
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - prediction_id
+  - base-type: type/Integer
+  name: prediction_id
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: user_id
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - user_id
+  - base-type: type/Integer
+  name: user_id
+  semantic_type: null
+- base_type: type/Text
+  database_type: text
+  display_name: user_name
+  effective_type: type/Text
+  field_ref:
+  - field
+  - user_name
+  - base-type: type/Text
+  name: user_name
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: match_id
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - match_id
+  - base-type: type/Integer
+  name: match_id
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: home_goals
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - home_goals
+  - base-type: type/Integer
+  name: home_goals
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: away_goals
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - away_goals
+  - base-type: type/Integer
+  name: away_goals
+  semantic_type: null
+visualization_settings:
+  column_settings: null
+card_schema: 23
+serdes/meta:
+- id: 55Vqp_4nOlApyAmbRhXjd
+  label: all_predictions
+  model: Card
+metabase_version: v1.0.0-custom-data-apps-poc (cfebb9a)
+type: question

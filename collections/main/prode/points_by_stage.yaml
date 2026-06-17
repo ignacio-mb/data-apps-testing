@@ -1,0 +1,94 @@
+name: Points By Stage
+entity_id: _Xow_3-TSu5MBtYrN3FWB
+created_at: '2026-06-17T12:49:29.74019Z'
+creator_id: api-key-user-f4330011-e23f-460a-99a4-c8807c526c6a@api-key.invalid
+display: bar
+collection_id: 3i539ZhuQ6Q2lXjJtBseV
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Prode
+  stages:
+  - native: |-
+      WITH s AS (SELECT exact_points, outcome_points, wrong_points FROM settings WHERE id = 1)
+      SELECT u.name AS user_name, m.stage::text AS stage,
+        CASE m.stage WHEN 'group' THEN 1 WHEN 'round_of_32' THEN 2 WHEN 'round_of_16' THEN 3
+             WHEN 'quarter_final' THEN 4 WHEN 'semi_final' THEN 5 WHEN 'third_place' THEN 6
+             WHEN 'final' THEN 7 END AS stage_order,
+        SUM(CASE WHEN p.home_goals = m.home_score AND p.away_goals = m.away_score THEN s.exact_points
+                 WHEN sign(p.home_goals - p.away_goals) = sign(m.home_score - m.away_score) THEN s.outcome_points
+                 ELSE s.wrong_points END) AS stage_points,
+        COUNT(*) AS predictions
+      FROM predictions p
+      JOIN matches m ON m.id = p.match_id AND m.status = 'finished'
+      JOIN users u ON u.id = p.user_id
+      CROSS JOIN s
+      GROUP BY u.name, m.stage
+      ORDER BY stage_order, user_name
+    lib/type: mbql.stage/native
+  lib/type: mbql/query
+result_metadata:
+- base_type: type/Text
+  database_type: text
+  display_name: user_name
+  effective_type: type/Text
+  field_ref:
+  - field
+  - user_name
+  - base-type: type/Text
+  name: user_name
+  semantic_type: null
+- base_type: type/Text
+  database_type: text
+  display_name: stage
+  effective_type: type/Text
+  field_ref:
+  - field
+  - stage
+  - base-type: type/Text
+  name: stage
+  semantic_type: null
+- base_type: type/Integer
+  database_type: int4
+  display_name: stage_order
+  effective_type: type/Integer
+  field_ref:
+  - field
+  - stage_order
+  - base-type: type/Integer
+  name: stage_order
+  semantic_type: null
+- base_type: type/BigInteger
+  database_type: int8
+  display_name: stage_points
+  effective_type: type/BigInteger
+  field_ref:
+  - field
+  - stage_points
+  - base-type: type/BigInteger
+  name: stage_points
+  semantic_type: null
+- base_type: type/BigInteger
+  database_type: int8
+  display_name: predictions
+  effective_type: type/BigInteger
+  field_ref:
+  - field
+  - predictions
+  - base-type: type/BigInteger
+  name: predictions
+  semantic_type: null
+visualization_settings:
+  column_settings: null
+  graph.dimensions:
+  - stage
+  - user_name
+  graph.metrics:
+  - stage_points
+card_schema: 23
+serdes/meta:
+- id: _Xow_3-TSu5MBtYrN3FWB
+  label: points_by_stage
+  model: Card
+metabase_version: v1.0.0-custom-data-apps-poc (cfebb9a)
+type: question

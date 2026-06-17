@@ -1,0 +1,10 @@
+name: Prode
+description: World Cup Prode semantic layer + data app content.
+entity_id: 3i539ZhuQ6Q2lXjJtBseV
+slug: prode
+created_at: '2026-06-17T12:49:27.021147Z'
+serdes/meta:
+- id: 3i539ZhuQ6Q2lXjJtBseV
+  label: prode
+  model: Collection
+is_remote_synced: true
